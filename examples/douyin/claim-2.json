@@ -1,0 +1,27 @@
+[
+  {
+    "assertion": "能把未来的模拟成本最多降到原来的约十分之一",
+    "subject": "video-claim/aefc00255ba1",
+    "predicate": "cost-ratio",
+    "object": "摘要写 12x，正文写 11.8x；约十分之一属口语化近似",
+    "boundary": "聚变惯性约束模拟；成本为所需量子比特数与操作数的合成指标",
+    "scope": "DeepMind 2026-11-23 发布，arXiv:2611.09822 v3 2026-11-16",
+    "verdict": "partial",
+    "as_of": "2026-11-26",
+    "source": "deepmind-blog+arxiv",
+    "unresolved": "首批纠错量子计算机资源仍超出；«未来»没有可核验日期",
+    "evidence": [
+      {
+        "kind": "url",
+        "locator": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+        "observed_at": "2026-11-26"
+      },
+      {
+        "kind": "url",
+        "locator": "https://arxiv.org/abs/2611.09822",
+        "observed_at": "2026-11-26"
+      }
+    ],
+    "fingerprint": "aefc00255ba1"
+  }
+]

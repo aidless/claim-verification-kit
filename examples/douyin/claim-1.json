@@ -1,0 +1,27 @@
+[
+  {
+    "assertion": "模拟成本能降到原来十分之一",
+    "subject": "video-claim/7f5fb22ad992",
+    "predicate": "cost-ratio",
+    "object": "11.8x 基线成本降至 1x，对应节约 91.5%",
+    "boundary": "聚变惯性约束模拟；成本为所需量子比特数与操作数的合成指标",
+    "scope": "DeepMind 2026-11-23 发布，arXiv:2611.09822 v3 2026-11-16",
+    "verdict": "partial",
+    "as_of": "2026-11-26",
+    "source": "deepmind-blog+arxiv",
+    "unresolved": "早期硬件可跑未获一手实测支持；短视频原文写「巨变能源」，按同音错字处理为「聚变能源」",
+    "evidence": [
+      {
+        "kind": "url",
+        "locator": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+        "observed_at": "2026-11-26"
+      },
+      {
+        "kind": "url",
+        "locator": "https://arxiv.org/abs/2611.09822",
+        "observed_at": "2026-11-26"
+      }
+    ],
+    "fingerprint": "7f5fb22ad992"
+  }
+]

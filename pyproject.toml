@@ -1,0 +1,10 @@
+[project]
+name = "claim-verification-kit"
+version = "0.1.0"
+description = "Reproducible workflows for verifying claims and formal specifications"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+
+[tool.setuptools]
+packages = ["claimcheck"]

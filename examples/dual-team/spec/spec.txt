@@ -1,0 +1,13 @@
+底物：Google DeepMind formal-quantum-computation Lean 库中的
+Nat.lt_two_pow_of_shiftRight_eq_zero。
+上游路径：QuantumComputation/Maths/BitVec.lean:43-45
+上游仓库：https://github.com/google-deepmind/formal-quantum-computation
+上游文件 sha256：72d5c9b782355eb68180b0689bdedc31384c5478d5aa27d894f838de0d59ed46
+
+有界实例契约：
+- x：8-bit 无符号位向量
+- n：整数，范围 0..7
+- 前提：(x >>> n) = 0
+- 结论：x < 2^n
+- 两队必须独立写出 SMT-LIB 脚本，断言「约束 + 前提 + 结论的否定」，z3 输出 unsat
+- 负例固定 n=2、x>=4，z3 必须输出 sat，证明脚本不是恒假
