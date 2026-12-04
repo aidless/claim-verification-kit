@@ -17,23 +17,31 @@ def parse_sat_result(text: str) -> str:
 
 
 def run_z3_smt2(script: str) -> str:
-    result = subprocess.run(
-        ["z3", "-smt2", "-in"],
-        input=script,
-        text=True,
-        capture_output=True,
-        timeout=60,
-    )
+    try:
+        result = subprocess.run(
+            ["z3", "-smt2", "-in"],
+            input=script,
+            text=True,
+            capture_output=True,
+            timeout=60,
+            check=False,
+        )
+    except FileNotFoundError:
+        return "z3-missing"
     return parse_sat_result(result.stdout)
 
 
 def run_z3_file(path: Path) -> str:
-    result = subprocess.run(
-        ["z3", "-smt2", str(path)],
-        text=True,
-        capture_output=True,
-        timeout=60,
-    )
+    try:
+        result = subprocess.run(
+            ["z3", "-smt2", str(path)],
+            text=True,
+            capture_output=True,
+            timeout=60,
+            check=False,
+        )
+    except FileNotFoundError:
+        return "z3-missing"
     return parse_sat_result(result.stdout)
 
 
@@ -48,6 +56,8 @@ NEGATIVE_CONTROL = """(set-logic QF_BV)
 
 def crosscheck(root: Path) -> dict:
     spec = root / "spec" / "spec.txt"
+    if not spec.is_file():
+        return {"verdict": "FAIL", "reason": f"缺失规格文件：{spec}", "teams": {}}
     spec_hash = hashlib.sha256(spec.read_bytes()).hexdigest()
     pinned_path = root / "spec" / "spec.sha256"
     pinned = pinned_path.read_text().strip() if pinned_path.exists() else spec_hash

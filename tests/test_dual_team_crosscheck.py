@@ -23,3 +23,28 @@ class DualTeamCrosscheckTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CrosscheckFailureModesTest(unittest.TestCase):
+    """2026-12-04 五问实测：空目录曾直接 FileNotFoundError traceback，须是 FAIL。"""
+
+    def test_missing_spec_is_fail_not_traceback(self):
+        import tempfile
+        from pathlib import Path
+        from claimcheck.dual_team_crosscheck import crosscheck
+        with tempfile.TemporaryDirectory() as d:
+            report = crosscheck(Path(d))
+        self.assertEqual(report["verdict"], "FAIL")
+        self.assertIn("spec.txt", report["reason"])
+
+    def test_missing_proofs_are_fail(self):
+        import tempfile
+        from pathlib import Path
+        from claimcheck.dual_team_crosscheck import crosscheck
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "spec").mkdir()
+            (root / "spec" / "spec.txt").write_text("spec")
+            report = crosscheck(root)
+        self.assertEqual(report["verdict"], "FAIL")
+        self.assertFalse(report["proofs_independent"])
