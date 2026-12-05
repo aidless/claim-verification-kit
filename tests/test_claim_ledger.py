@@ -62,3 +62,13 @@ class ClaimLedgerTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_duplicate_fingerprint_is_reported():
+    base = {
+        "assertion": "x", "subject": "s", "predicate": "p", "object": "o",
+        "boundary": "b", "scope": "sc", "verdict": "pending", "as_of": "unknown",
+        "source": "src", "unresolved": "", "evidence": [], "fingerprint": "dup123",
+    }
+    problems = validate_entries([dict(base), dict(base)])
+    assert any("duplicates $[0]" in problem for problem in problems)

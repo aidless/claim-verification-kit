@@ -32,6 +32,7 @@ def validate_entries(data):
     if not isinstance(data, list):
         return ["top-level must be an array of claim entries"]
     problems = []
+    seen_fingerprints = {}
     for index, entry in enumerate(data):
         prefix = f"$[{index}]"
         if not isinstance(entry, dict):
@@ -57,8 +58,16 @@ def validate_entries(data):
             for j, item in enumerate(evidence):
                 if not isinstance(item, dict) or not item.get("kind") or not item.get("locator"):
                     problems.append(f"{prefix}.evidence[{j}]: needs kind and locator")
-        if not str(entry.get("fingerprint") or "").strip():
+        fingerprint = str(entry.get("fingerprint") or "").strip()
+        if not fingerprint:
             problems.append(f"{prefix}.fingerprint: must be non-empty")
+        elif fingerprint in seen_fingerprints:
+            first = seen_fingerprints[fingerprint]
+            problems.append(
+                f"{prefix}.fingerprint: duplicates $[{first}] (same assertion recorded twice?)"
+            )
+        else:
+            seen_fingerprints[fingerprint] = index
     return problems
 
 
