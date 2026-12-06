@@ -1,8 +1,8 @@
 # claim-verification-kit
 
-<!-- claim:tests=14 -->
+<!-- claim:tests=15 -->
 <!-- claim:py_files=7 -->
-<!-- claim:py_lines=523 -->
+<!-- claim:py_lines=528 -->
 把「外部声明核验」从口头纪律做成可运行、可复验、可交接的小工具包。只做两件事：
 
 1. 五步核验短视频/发布帖里的数字声明，产出工作表与可审计台账。
