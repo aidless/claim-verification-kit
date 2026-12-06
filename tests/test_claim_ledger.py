@@ -34,6 +34,11 @@ class ClaimLedgerTest(unittest.TestCase):
         problems = validate_entries([bad])
         self.assertTrue(any("source" in p for p in problems))
 
+    def test_verified_entry_with_source_passes(self):
+        ok = dict(self.entry, verdict="verified", source="arxiv:2401.00001",
+                  as_of="2026-11-26", as_of_unknown_reason="")
+        self.assertEqual(validate_entries([ok]), [])
+
     def test_top_level_object_fails(self):
         problems = validate_entries({"assertion": "x"})
         self.assertTrue(any("array" in p for p in problems))
