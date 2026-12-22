@@ -1,0 +1,29 @@
+{
+  "claim": "K_64 存在完美 1-因子分解（Kotzig 猜想的最小未解案例）",
+  "artifact": {
+    "url": "https://zenodo.org/api/records/25445161",
+    "sha256": "a4733e0d0ca930dda01cab96c24003825240aa69510b035b4fcc420cc3b3ceaf",
+    "exists": true
+  },
+  "checks": {
+    "statement_faithful": true,
+    "no_escape_hatches": true,
+    "compiled": true,
+    "independent_recheck": true,
+    "aux_claims_checked": true,
+    "peer_reviewed": false
+  },
+  "evidence": {
+    "statement": "K64.lean:162-171 主定理三个合取项 = 63 个无不动点对合 + 每条边唯一命中 + 任两因子并连通；论文 Theorem 1.1 一致；Table 1 = Lean starter 逐对一致",
+    "escape_hatches": "grep -nE \"native_decide|unsafe|implemented_by|set_option|#eval|admit|sorry|axiom|noncomputable\" K64.lean → 空",
+    "compile": "Lean 4.37.0 + Mathlib v4.37.0：lean -j1 -o K64.olean K64.lean rc=0（2m10s）；#print axioms → [propext, Classical.choice, Quot.sound]",
+    "independent": "verify_k64.py 8/8 PASS；aut_independent.py 自同构 63 个 == 63 个平移；Proposition 1 手证复核；Lemma 3 手证 + 10 个 interior h 实测；pow2 62/62；q64 与 Table 2 复算",
+    "aux": "Aut(F)=Z63（verify_k64.py 穷举 + 独立脚本）；Lemma 3 10/10；q64=0.2613557126…；N0*p^21=0.65366",
+    "unresolved": [
+      "未见同行评审",
+      "搜索统计 N_k 作者自报，无原始日志/代码，未独立复核",
+      "cyclic 性与 Aut=Z63 未进 Lean 形式化（Lean 只证 P1F 存在）"
+    ]
+  },
+  "notes": "Kotzig 猜想整体未解决；K64 是最小未解阶。剩余 open even orders：66,70,76,78,88,96,100。"
+}
